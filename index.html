@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cars and things: mobile Tesla software repair</title>
 <meta name="description" content="Crash scans, post-crash software resets and 16V battery swaps for Tesla vehicles, done where the car is parked. Serving North and Central Jersey. Independent service, not affiliated with Tesla, Inc.">
@@ -76,7 +78,7 @@
         <g clip-path="url(#hull)"><path class="head" d="M704 104C696 88 680 78 656 72L660 82C678 88 692 98 698 112ZM704 236C696 252 680 262 656 268L660 258C678 252 692 242 698 228Z"/>
         <path class="rearl" d="M74 104C82 88 98 78 122 72L118 82C100 88 86 98 80 112ZM74 236C82 252 98 262 122 268L118 258C100 252 86 242 80 228Z"/></g><use href="#hullp" class="edge"/>
       </svg>
-      <div class="chips" id="zones">
+      <div class="chips" id="zones" role="group" aria-label="Damaged areas">
         <button type="button" aria-pressed="false">Front</button><button type="button" aria-pressed="false">Rear</button><button type="button" aria-pressed="false">Driver side</button><button type="button" aria-pressed="false">Passenger side</button>
       </div>
       <div class="tray"><p id="picked" aria-live="polite">Nothing marked yet</p><a class="btn" href="#quote">Add to my quote</a></div>
@@ -178,6 +180,7 @@
     <p>Rather talk? Call or text <a href="tel:+18623856423">862-385-6423</a>.</p>
   </div>
   <form class="in" id="form" novalidate>
+    <noscript><p>This form needs JavaScript. Please call or text 862-385-6423 instead.</p></noscript>
     <fieldset><legend>What do you need?</legend>
       <div class="picks">
         <label><input type="radio" name="service" id="s1" value="Crash scan"><span>Crash scan</span></label>
@@ -203,8 +206,8 @@
     <label class="ok"><input type="checkbox" id="agree" required><span>I'm 18 or older, I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>, and you may call or text me back about this quote.</span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn big">Write my text message</button>
-    <div class="out" id="out" hidden tabindex="-1">
-      <h3>Your message is ready to send</h3>
+    <div class="out" id="out" role="group" aria-labelledby="outh" hidden tabindex="-1">
+      <h3 id="outh">Your message is ready to send</h3>
       <pre id="msg"></pre>
       <div class="acts"><a class="btn" id="sms" href="sms:+18623856423">Open in Messages</a><button type="button" class="btn plain" id="copy">Copy message</button></div>
       <p id="copied" role="status">Send it to 862-385-6423 and add your photos.</p>
@@ -242,6 +245,10 @@
       <p>A quote is based on what you tell me. If the car turns out to need something different, I'll tell you the new price and get your approval before going on.</p>
       <p>Scans report what the car's system shows and don't replace a physical or structural inspection. Resets are done only after damaged parts and safety components have been properly repaired or replaced. I can't promise that software work will fix a fault caused by damaged or missing hardware.</p>
       <p>This is an independent service, not affiliated with Tesla, Inc. Tesla, Model S, Model 3, Model X and Model Y are trademarks of Tesla, Inc., used here only to say which cars I work on.</p></details>
+    <details id="accessibility"><summary>Accessibility</summary>
+      <p>I want people with disabilities to be able to use this page and this service. The page is built toward the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+      <p>On December 24, 2026 it was checked with automated tests, with the keyboard alone, on screens as narrow as 320 pixels, with enlarged text spacing, and with animations turned off. It has not yet been tested by people who use screen readers or other assistive technology.</p>
+      <p>If any part is hard to use, you don't need the form. Call or text 862-385-6423 and I'll take your details that way. Please also tell me what didn't work so I can fix it, or if there's something I can do to make the visit easier for you.</p></details>
     <details id="refunds"><summary>Refunds</summary>
       <p>If I can't complete the work, you qualify for a refund.</p>
       <p>Bring any refund request or dispute to me first, before starting arbitration or going to court. Call or text 862-385-6423 with your name, the car, and what went wrong, so I can try to settle it with you directly. This doesn't take away any rights you have under the law.</p></details>
@@ -254,7 +261,7 @@
   <a class="btn big" href="#quote">Get a quote</a>
   <div class="foot">
     <p>Cars and things<br>Linden, New Jersey<br><a href="tel:+18623856423">862-385-6423</a></p>
-    <p><a href="#privacy">Privacy</a><a href="#delete">Delete my data</a><a href="#cookies">Cookies</a><a href="#terms">Terms</a><a href="#refunds">Refunds</a></p>
+    <p><a href="#privacy">Privacy</a><a href="#delete">Delete my data</a><a href="#cookies">Cookies</a><a href="#terms">Terms</a><a href="#refunds">Refunds</a><a href="#accessibility">Accessibility</a></p>
     <p>No cookies or trackers on this page. Independent service, not affiliated with, authorized by, or endorsed by Tesla, Inc. Drawings are illustrations, not real jobs.</p>
   </div>
 </footer>

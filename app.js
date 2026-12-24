@@ -22,7 +22,7 @@ $$('#asks a').forEach(a => a.addEventListener('click', () => {
 
 /* Any edit after the message is written makes it out of date, so hide it. */
 function stale() { $('#out').hidden = true; }
-form.addEventListener('input', e => { stale(); e.target.removeAttribute('aria-invalid'); $('#err').textContent = ''; });
+form.addEventListener('input', e => { stale(); e.target.removeAttribute('aria-invalid'); if (e.target.id !== 'vin') e.target.removeAttribute('aria-describedby'); else e.target.setAttribute('aria-describedby', 'vinh'); $('#err').textContent = ''; });
 
 function message() {
   const v = id => $('#' + id).value.trim();
@@ -42,7 +42,7 @@ form.addEventListener('submit', e => {
   $$('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
   const bad = checks.find(c => !c[1]);
   $('#err').textContent = bad ? bad[2] : '';
-  if (bad) { $(bad[0]).setAttribute('aria-invalid', 'true'); $(bad[0]).focus(); return; }
+  if (bad) { $(bad[0]).setAttribute('aria-invalid', 'true'); $(bad[0]).setAttribute('aria-describedby', bad[0] === '#vin' ? 'err vinh' : 'err'); $(bad[0]).focus(); return; }
   const text = message();
   $('#msg').textContent = text;
   $('#sms').href = 'sms:+18623856423?&body=' + encodeURIComponent(text);
