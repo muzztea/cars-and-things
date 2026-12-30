@@ -48,7 +48,7 @@ h1{font-size:clamp(2.7rem,5.1vw,5.6rem);letter-spacing:-.045em;line-height:.95}
 .tray{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);border-radius:33px;padding:10px 10px 10px 24px}
 .tray p{font-weight:600}
 
-.services h2,.where h2{margin-bottom:clamp(32px,4vw,60px)}
+.services h2,.where h2,.jobs h2{margin-bottom:clamp(32px,4vw,60px)}
 .trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--m)}
 .scan{grid-row:span 2;display:flex;flex-direction:column;gap:16px}
 .scan .in{background:var(--mid);flex:1;display:grid;align-items:end;margin-bottom:12px;padding-top:40px}
@@ -69,6 +69,9 @@ h1{font-size:clamp(2.7rem,5.1vw,5.6rem);letter-spacing:-.045em;line-height:.95}
 .nest p{font-size:var(--sub);font-weight:620;letter-spacing:-.02em;line-height:1.15;padding:clamp(24px,2.6vw,38px) clamp(12px,2vw,30px)}
 .nest>div>div p{font-size:var(--head);letter-spacing:-.035em;line-height:1;padding:clamp(48px,7vw,110px) clamp(16px,2vw,30px)}
 
+.jobs ul{list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.2vw,48px) clamp(28px,5vw,80px);padding:clamp(24px,3vw,48px) calc(var(--ri)*.6) clamp(32px,3.6vw,56px)}
+.jobs li{display:grid;gap:8px;align-content:start}.jobs li p{max-width:52ch}
+.jobs .in{background:var(--yellow);padding:clamp(20px,2.2vw,32px) calc(var(--ri)*.6);font-size:var(--lead);line-height:1.35}
 .where .in{background:#d3d9dd}.scene{min-height:240px;max-height:430px}
 .scene .ground{fill:#99a2a8}.w1{fill:#f7f8f9}.w2{fill:#b9c1c7}.scene .k{fill:#262c31}.yl{fill:var(--yellow)}.post{stroke:#77818a;stroke-width:7;stroke-linecap:round;fill:none}
 .car.a{--c:#b3261e}.car.b{--c:#f7f8f9}.car.c{--c:#4c6a86}
@@ -134,7 +137,7 @@ footer .btn{background:var(--yellow);color:var(--ink)}footer .btn:hover{backgrou
 }
 @media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
- .asks,.spots,.foot{grid-template-columns:minmax(0,1fr)}
+ .asks,.spots,.foot,.jobs ul{grid-template-columns:minmax(0,1fr)}
  .chips button{flex-basis:calc(50% - 4px)}
  .tray{flex-direction:column;align-items:stretch;padding:14px 10px 10px;gap:12px;text-align:center}
  .asks a{min-height:0;gap:18px}.pitch .acts{width:100%}.pitch .btn{flex:1 1 auto;padding:0 18px}

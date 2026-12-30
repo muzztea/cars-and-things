@@ -62,7 +62,7 @@ addEventListener('hashchange', openPolicy); openPolicy();
 /* Entrances. Without script or IntersectionObserver everything is simply visible. */
 if ('IntersectionObserver' in self) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.pitch>*,main>section:not(.hero) h2,.trio>*,.first p,.nest,.where .shell,.asks>*,.how li,.qside p,form,.faq details,.policies details,.close,.foot>*').forEach(el => {
+  $$('.pitch>*,main>section:not(.hero) h2,.trio>*,.jobs li,.jobs .in,.first p,.nest,.where .shell,.asks>*,.how li,.qside p,form,.faq details,.policies details,.close,.foot>*').forEach(el => {
     if (el.closest('.nest') && !el.matches('.nest')) return;
     if (el.closest('form') && !el.matches('form')) return;
     el.classList.add('rv'); el.style.setProperty('--d', Math.min([...el.parentNode.children].indexOf(el), 5) * 70 + 'ms'); seen.observe(el);
